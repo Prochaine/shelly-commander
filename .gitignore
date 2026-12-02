@@ -7,3 +7,4 @@ devices.json
 *.png
 *.jpg
 *.jpeg
+!docs/screenshot.png

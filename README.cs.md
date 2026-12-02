@@ -5,6 +5,8 @@
 Přehled a ovládání Shelly zařízení v domácí síti v textovém rozhraní ve stylu **Norton Commanderu**.
 Python, spustitelné pod Windows (funguje i na Linuxu/macOS s běžným `curses`).
 
+![Shelly Commander – ukázka (vzorová zařízení)](docs/screenshot.png)
+
 ## Co umí
 
 - **Hledání v síti** – projde podsíť a najde Shelly Gen1 i Gen2/Gen3/Gen4, nebo přidáte zařízení podle IP.

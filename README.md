@@ -6,6 +6,8 @@ Overview and control of Shelly devices on your home network in a text UI modelle
 Written in Python, runs on Windows (and on Linux/macOS with a standard `curses`).
 The interface is available in English and Czech – press `L` to switch.
 
+![Shelly Commander screenshot (sample devices)](docs/screenshot.png)
+
 ## Features
 
 - **Network scan** – scans a subnet and finds Shelly Gen1 and Gen2/Gen3/Gen4 devices, or add a device by IP.
