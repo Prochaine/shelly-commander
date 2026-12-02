@@ -1,69 +1,69 @@
 # Shelly Commander
 
-Přehled a ovládání Shelly zařízení v domácí síti v textovém rozhraní ve stylu **Norton Commanderu**.
-Python, spustitelné pod Windows (funguje i na Linuxu/macOS s běžným `curses`).
+🇨🇿 [Česká verze](README.cs.md)
 
-*Overview and control of Shelly devices on your home network in a Norton Commander–style text UI.
-The interface is available in Czech and English (press `L` to switch).*
+Overview and control of Shelly devices on your home network in a text UI modelled on **Norton Commander**.
+Written in Python, runs on Windows (and on Linux/macOS with a standard `curses`).
+The interface is available in English and Czech – press `L` to switch.
 
-## Co umí
+## Features
 
-- **Hledání v síti** – projde podsíť a najde Shelly Gen1 i Gen2/Gen3/Gen4, nebo přidáte zařízení podle IP.
-- **Seznam zařízení** – stav online/offline, počet zapnutých kanálů, aktuální příkon, model, adresa, dostupná aktualizace FW.
-- **Detail zařízení** – model, ID, MAC, FW a profil, uptime, teplota, WiFi, napětí a frekvence sítě.
-- **Kanály** – relé, světla (včetně jasu), rolety, vstupy, teplota a vlhkost.
-- **Měření energie** – napětí, proud, cos φ, zdánlivý a činný výkon, spotřeba a dodávka v kWh,
-  u 3fázových měřičů (Pro3EM) i rozpis po fázích.
-- **Ovládání** – zapnout / vypnout / přepnout kanál nebo celé zařízení, změna jasu.
-- **Aktualizace firmwaru** – kontrola a spuštění jednotlivě i hromadně.
-- **Přejmenování** zařízení a kanálů přímo v zařízení.
-- **Vlastní příkazy** – libovolná RPC metoda nebo HTTP cesta (`:`) s výpisem odpovědi.
-- Stav se obnovuje automaticky každých 5 s. Čeština / angličtina.
+- **Network scan** – scans a subnet and finds Shelly Gen1 and Gen2/Gen3/Gen4 devices, or add a device by IP.
+- **Device list** – online/offline state, number of channels switched on, current power, model, address, available firmware update.
+- **Device detail** – model, ID, MAC, firmware and profile, uptime, temperature, WiFi signal, mains voltage and frequency.
+- **Channels** – relays, lights (including brightness), covers/rollers, inputs, temperature and humidity sensors.
+- **Energy measurement** – voltage, current, power factor, apparent and active power, consumed and returned energy (kWh);
+  3-phase meters (e.g. Pro3EM) are broken down per phase.
+- **Control** – turn a channel or a whole device on / off / toggle, change light brightness.
+- **Firmware updates** – check and start updates for one device or for all of them at once.
+- **Rename** devices and channels directly on the device.
+- **Custom commands** – any RPC method or HTTP path (`:`) with the response shown.
+- State refreshes automatically every 5 s. English / Czech UI.
 
-## Spuštění
+## Running
 
-Je potřeba Python 3.8+. Na Windows stačí dvakrát kliknout na `run.bat` (při prvním spuštění
-nainstaluje balíček `windows-curses`), nebo ručně:
+Python 3.8+ is required. On Windows just double-click `run.bat` (it installs `windows-curses` on first run),
+or do it manually:
 
 ```
-pip install windows-curses      # jen Windows
+pip install windows-curses      # Windows only
 python shelly_commander.py
-python shelly_commander.py --lang en
+python shelly_commander.py --lang cs
 ```
 
-Žádné další závislosti nejsou potřeba. Při prvním spuštění bez uložených zařízení se nabídne hledání v síti.
-Seznam zařízení se ukládá do `devices.json` vedle programu.
+No other dependencies are needed. On the first run with no saved devices a network scan is offered.
+The device list is stored in `devices.json` next to the program.
 
-## Ovládání
+## Keys
 
-| Klávesa | Akce |
+| Key | Action |
 |---|---|
-| ↑ ↓ PgUp PgDn Home End | pohyb v seznamu |
-| Tab / Enter | přepnutí mezi zařízeními a kanály |
-| F5 / mezerník | přepnout vybraný kanál (v seznamu zařízení všechny) |
-| O / F | zapnout / vypnout |
-| + / − | jas světla ±10 % |
-| F1 | nápověda |
-| F2 | hledat zařízení v síti |
-| F3 | zobrazit JSON stavu |
-| F4 | přejmenovat zařízení / kanál |
-| F6 | obnovit stav |
-| F7 / F8 | přidat zařízení podle IP / odebrat ze seznamu |
-| F9 | zkontrolovat / spustit aktualizaci FW |
-| U | aktualizovat všechna zařízení s dostupným FW |
-| L | přepnout jazyk |
-| : | příkaz pro zařízení (RPC metoda nebo `/cesta`) |
-| F10 / Q | konec |
+| ↑ ↓ PgUp PgDn Home End | move in the list |
+| Tab / Enter | switch between devices and channels |
+| F5 / Space | toggle the selected channel (in the device list: all channels) |
+| O / F | turn on / off |
+| + / − | light brightness ±10 % |
+| F1 | help |
+| F2 | scan the network for devices |
+| F3 | show state as JSON |
+| F4 | rename device / channel |
+| F6 | refresh state |
+| F7 / F8 | add device by IP / remove from the list |
+| F9 | check for / start a firmware update |
+| U | update all devices that have a firmware update available |
+| L | switch language |
+| : | command for the selected device (RPC method or `/path`) |
+| F10 / Q | quit |
 
-## Poznámky a omezení
+## Notes and limitations
 
-- Zařízení chráněná heslem zatím nejsou podporována (hlásí „vyžaduje heslo (401)“).
-- Shelly v názvech nepřijímá diakritiku (tiše ji zahodí). Aplikace proto do zařízení uloží název
-  bez diakritiky a původní text si pamatuje lokálně (`devices.json`) a zobrazuje ho.
-- Gen1 zařízení neumí název vymazat; aplikace při prázdném názvu uloží mezeru.
-- Hledání v síti používá nepřihlášený endpoint `/shelly`; cizí zařízení se ignorují.
-- Gen1 byl testován jen částečně (RGBW2), Gen2+ na Pro3EM, Pro4PM, Mini PM/EM, Plug S, 1PM a dalších.
+- Password-protected devices are not supported yet (they report "password required (401)").
+- Shelly does not accept accented characters in names (it silently discards them). The app therefore stores
+  an ASCII version of the name on the device and remembers the original text locally (`devices.json`) for display.
+- Gen1 devices cannot clear a name; for an empty name the app stores a single space.
+- The scan uses the unauthenticated `/shelly` endpoint; other devices on the network are ignored.
+- Gen1 support is only partially tested (RGBW2); Gen2+ was tested on Pro3EM, Pro4PM, Mini PM/EM, Plug S, 1PM and others.
 
-## Licence
+## License
 
 [MIT](LICENSE)
